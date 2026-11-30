@@ -8,34 +8,28 @@
       <span class="side-btn sb-pwr" aria-hidden="true"></span>
 
       <div class="iphone-screen">
-        <!-- 主屏壁纸（仅主屏可见，App 内为系统底色） -->
-        <div
-          class="wallpaper"
-          :class="['wp-' + wallpaper.kind, { 'is-hidden': app !== 'home' }]"
-          :style="wallpaper.kind === 'custom' ? { backgroundImage: `url(${wallpaper.value})` } : null"
-          aria-hidden="true"
-        ></div>
+        <!-- ========== 左屏面板 ========== -->
+        <div class="duo-panel duo-panel-left">
+          <!-- 主屏壁纸 -->
+          <div
+            class="wallpaper"
+            :class="'wp-' + wallpaper.kind"
+            :style="wallpaper.kind === 'custom' ? { backgroundImage: `url(${wallpaper.value})` } : null"
+            aria-hidden="true"
+          ></div>
 
-        <!-- 玻璃反光 -->
-        <span class="screen-glare" aria-hidden="true"></span>
+          <!-- 前摄圆孔 -->
+          <div class="duo-camera" aria-hidden="true">
+            <span class="island-cam"></span>
+          </div>
 
-        <!-- Dynamic Island -->
-        <div class="dynamic-island" aria-hidden="true">
-          <span class="island-cam"></span>
-        </div>
-
-        <!-- iOS 状态栏 -->
-        <div class="iphone-statusbar" aria-hidden="true">
-          <span class="statusbar-time">{{ clock }}</span>
-          <span class="statusbar-icons">
-            <svg width="16" height="10" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-            <svg width="14" height="10" viewBox="0 0 15 11" fill="currentColor" aria-hidden="true"><path d="M7.5 11L4.8 8.3a3.9 3.9 0 015.4 0L7.5 11zM2.7 6.2a6.9 6.9 0 019.6 0L11 7.4a5 5 0 00-7 0l-1.3-1.2zM.5 4A10 10 0 0114.5 4l-1.3 1.2a8 8 0 00-11.4 0L.5 4z"/></svg>
-            <svg width="23" height="10" viewBox="0 0 25 11" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="20" height="10" rx="2.5" stroke="currentColor" stroke-opacity="0.4"/><rect x="2" y="2" width="16" height="7" rx="1.5" fill="currentColor"/><path d="M22.5 3.5v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
-          </span>
-        </div>
+          <!-- 左屏状态栏：时间 -->
+          <div class="duo-statusbar" aria-hidden="true">
+            <span class="statusbar-time duo-status-time">{{ clock }}</span>
+          </div>
 
         <!-- ==================== 主屏 ==================== -->
-        <section class="view view-home" :class="{ 'is-pushed': app !== 'home' }">
+        <section class="view view-home duo-home">
           <nav class="nav-bar" :class="{ 'is-scrolled': scrolled }">
             <div class="nav-title-row">
               <h1 class="nav-large-title">工具箱</h1>
@@ -88,34 +82,66 @@
             </button>
           </div>
         </section>
+        </div>
 
-        <!-- ==================== App 容器 ==================== -->
-        <section class="view view-detail" :class="{ 'is-active': app !== 'home' }">
-          <header class="detail-header" :class="{ 'is-scrolled': scrolled }">
-            <button type="button" class="back-btn" aria-label="返回主屏" @click="closeApp">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>
-              <span>主屏</span>
-            </button>
-            <h2 class="detail-title">{{ appTitle }}</h2>
-            <span class="detail-spacer"></span>
-          </header>
+        <!-- ========== 右屏面板 ========== -->
+        <div class="duo-panel duo-panel-right">
+          <!-- 右屏状态栏：信号 / WiFi / 电池 -->
+          <div class="duo-statusbar duo-statusbar-right" aria-hidden="true">
+            <span class="statusbar-icons duo-status-icons">
+              <svg width="16" height="10" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="14" height="10" viewBox="0 0 15 11" fill="currentColor" aria-hidden="true"><path d="M7.5 11L4.8 8.3a3.9 3.9 0 015.4 0L7.5 11zM2.7 6.2a6.9 6.9 0 019.6 0L11 7.4a5 5 0 00-7 0l-1.3-1.2zM.5 4A10 10 0 0114.5 4l-1.3 1.2a8 8 0 00-11.4 0L.5 4z"/></svg>
+              <svg width="23" height="10" viewBox="0 0 25 11" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="20" height="10" rx="2.5" stroke="currentColor" stroke-opacity="0.4"/><rect x="2" y="2" width="16" height="7" rx="1.5" fill="currentColor"/><path d="M22.5 3.5v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
+            </span>
+          </div>
 
-          <main class="panel-scroll" @scroll.passive="onScroll">
-            <!-- ---------- WordPress ---------- -->
-            <section v-if="app === 'wordpress'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-blue" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3z"></path>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">页面检查</h3>
-                  <p class="app-hero-sub">表单填充 · 结构检测</p>
+        <!-- ==================== App 内容 ==================== -->
+        <section class="view view-detail">
+          <div class="duo-right-inner">
+            <header class="duo-right-head">
+              <h2 class="duo-right-title">{{ app === 'home' ? '今日' : appTitle }}</h2>
+              <p class="duo-right-sub">{{ app === 'home' ? '从左侧选择一个应用' : appSubtitle }}</p>
+            </header>
+
+          <main class="duo-right-body" @scroll.passive="onScroll">
+
+            <!-- 右屏首页：概览卡片 -->
+            <template v-if="app === 'home'">
+              <div class="duo-overview">
+                <div class="duo-stat">
+                  <span class="duo-stat-value">{{ clock }}</span>
+                  <span class="duo-stat-label">当前时间</span>
+                </div>
+                <div class="duo-stat">
+                  <span class="duo-stat-value">{{ calendarDayNum }}</span>
+                  <span class="duo-stat-label">今天</span>
                 </div>
               </div>
 
+              <p class="ios-group-label">状态</p>
+              <div class="ios-group">
+                <div class="ios-row">
+                  <span class="row-copy">
+                    <span class="row-title">表单自动填充</span>
+                  </span>
+                  <span class="duo-state" :class="state.switchStatus ? 'is-on' : ''">{{ state.switchStatus ? '开' : '关' }}</span>
+                </div>
+                <div class="ios-row">
+                  <span class="row-copy">
+                    <span class="row-title">验证码自动填充</span>
+                  </span>
+                  <span class="duo-state" :class="state.captchaAutoFill ? 'is-on' : ''">{{ state.captchaAutoFill ? '开' : '关' }}</span>
+                </div>
+                <div class="ios-row">
+                  <span class="row-copy">
+                    <span class="row-title">新标签页日历</span>
+                  </span>
+                  <span class="duo-state" :class="state.newTabTodo ? 'is-on' : ''">{{ state.newTabTodo ? '开' : '关' }}</span>
+                </div>
+              </div>
+            </template>
+            <!-- ---------- WordPress ---------- -->
+            <section v-if="app === 'wordpress'" class="panel">
               <div class="ios-group">
                 <div class="ios-row">
                   <span class="row-icon is-blue" aria-hidden="true">
@@ -125,8 +151,8 @@
                     </svg>
                   </span>
                   <span class="row-copy">
-                    <span class="row-title">表单自动填充</span>
-                    <span class="row-sub">自动填入 Elementor 表单</span>
+                    <span class="row-title">表单填充</span>
+                    <span class="row-sub">自动填入表单</span>
                   </span>
                   <SwitchCom :status="state.switchStatus" @switchChange="updateState" />
                 </div>
@@ -158,60 +184,21 @@
 
             <!-- ---------- Shopify ---------- -->
             <section v-else-if="app === 'shopify'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-green" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 8h14l-1 12H6L5 8z"></path>
-                    <path d="M9 9V6.7a3 3 0 016 0V9"></path>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">店铺识别</h3>
-                  <p class="app-hero-sub">域名 · 主题 · 店铺信息</p>
-                </div>
-              </div>
               <CheckShopify />
             </section>
 
             <!-- ---------- 图片 ---------- -->
             <section v-else-if="app === 'images'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-orange" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-                    <circle cx="8.5" cy="9" r="1.5"></circle>
-                    <path d="M4 17l5-5 3.5 3 2.5-2.5L20 17"></path>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">图片尺寸</h3>
-                  <p class="app-hero-sub">采集 · 导出 JSON / Excel</p>
-                </div>
-              </div>
               <CheckImages />
             </section>
 
             <!-- ---------- 验证码 ---------- -->
             <section v-else-if="app === 'captcha'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-purple" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="16" rx="3"></rect>
-                    <path d="M7 15l3-4 2.5 3 2-2 3 3"></path>
-                    <circle cx="8.5" cy="10" r="1.5"></circle>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">验证码识别</h3>
-                  <p class="app-hero-sub">自动识别并填入当前页面</p>
-                </div>
-              </div>
-
               <div class="ios-group">
                 <div class="ios-row">
                   <span class="row-copy">
-                    <span class="row-title">自动识别填充</span>
-                    <span class="row-sub">页面加载后自动运行</span>
+                    <span class="row-title">自动填充</span>
+                    <span class="row-sub">加载后自动运行</span>
                   </span>
                   <SwitchCom :status="state.captchaAutoFill" @switchChange="toggleCaptchaAuto" />
                 </div>
@@ -265,19 +252,6 @@
 
             <!-- ---------- 日历 ---------- -->
             <section v-else-if="app === 'calendar'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-red" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="16" rx="3"></rect>
-                    <path d="M8 3v4M16 3v4M3 10h18"></path>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">新标签页日历</h3>
-                  <p class="app-hero-sub">用任务清单替换新标签页</p>
-                </div>
-              </div>
-
               <div class="ios-group">
                 <div class="ios-row">
                   <span class="row-copy">
@@ -309,18 +283,6 @@
 
             <!-- ---------- 设置 ---------- -->
             <section v-else-if="app === 'settings'" class="panel">
-              <div class="app-hero">
-                <span class="app-hero-icon is-gray" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path>
-                  </svg>
-                </span>
-                <div class="app-hero-copy">
-                  <h3 class="app-hero-title">设置</h3>
-                  <p class="app-hero-sub">外观 · 通用 · 关于</p>
-                </div>
-              </div>
 
               <p class="ios-group-label">外观</p>
               <div class="ios-group">
@@ -346,14 +308,14 @@
                 <div class="ios-row">
                   <span class="row-copy">
                     <span class="row-title">新标签页日历</span>
-                    <span class="row-sub">用任务清单替换默认新标签页</span>
+                    <span class="row-sub">替换为任务清单</span>
                   </span>
                   <SwitchCom :status="state.newTabTodo" @switchChange="toggleNewTabTodo" />
                 </div>
                 <div class="ios-row">
                   <span class="row-copy">
-                    <span class="row-title">验证码自动填充</span>
-                    <span class="row-sub">页面加载后自动识别</span>
+                    <span class="row-title">验证码填充</span>
+                    <span class="row-sub">加载后自动识别</span>
                   </span>
                   <SwitchCom :status="state.captchaAutoFill" @switchChange="toggleCaptchaAuto" />
                 </div>
@@ -373,7 +335,9 @@
               <p class="home-footer">网站部 · 内部工具</p>
             </section>
           </main>
+          </div>
         </section>
+        </div>
 
         <!-- ============ 壁纸选择面板 ============ -->
         <transition name="sheet">
@@ -641,6 +605,15 @@ const appTitles = {
   settings: "设置",
 };
 const appTitle = computed(() => appTitles[app.value] || "");
+const appSubtitles = {
+  wordpress: "表单填充 · 结构检测",
+  shopify: "域名 · 主题 · 店铺信息",
+  images: "采集 · 导出 JSON / Excel",
+  captcha: "自动识别并填入当前页面",
+  calendar: "用任务清单替换新标签页",
+  settings: "外观 · 通用 · 关于",
+};
+const appSubtitle = computed(() => appSubtitles[app.value] || "");
 function openApp(id) {
   app.value = id;
   scrolled.value = false;
@@ -658,6 +631,7 @@ const calendarToday = computed(() => {
   const now = new Date();
   return `${now.getMonth() + 1}月${now.getDate()}日`;
 });
+const calendarDayNum = computed(() => new Date().getDate());
 const calendarMonth = computed(() => {
   const now = new Date();
   return `${now.getFullYear()}年${now.getMonth() + 1}月`;
