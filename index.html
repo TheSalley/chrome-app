@@ -11,26 +11,20 @@
       body {
         margin: 0;
         padding: 0;
-        width: 360px;
+        width: 760px;
         height: 600px;
         overflow: hidden;
-        /* background: #10151e; */
-        /* background-image: radial-gradient(
-          78% 52% at 50% 34%,
-          rgba(90, 122, 168, 0.28) 0%,
-          rgba(20, 26, 38, 0) 68%
-        ); */
+        background: radial-gradient(90% 70% at 50% 30%, #161d2b 0%, #0b0f17 70%);
       }
       /* 应用挂载前占位，防止高度塌陷造成跳动 */
       #app {
-        width: 360px;
+        width: 760px;
         height: 600px;
       }
-      /* 深色模式下同步首屏底色 */
       @media (prefers-color-scheme: dark) {
         html,
         body {
-          background: #05070b;
+          background: #06080d;
         }
       }
     </style>
