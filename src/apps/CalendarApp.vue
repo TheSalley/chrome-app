@@ -1,6 +1,18 @@
 <template>
-  <div class="pcal">
-    <!-- 月份导航 -->
+  <div class="calendar-app">
+    <div class="ios-group">
+      <div class="ios-row">
+        <span class="row-copy">
+          <span class="row-title">启用新标签页</span>
+          <span class="row-sub">打开新标签页时显示任务清单</span>
+        </span>
+        <SwitchCom :status="state.newTabTodo" @switchChange="toggleNewTabTodo" />
+      </div>
+    </div>
+
+    <div class="hs-cal-wrap">
+      <div class="pcal">
+        <!-- 月份导航 -->
     <div class="pcal-head">
       <button type="button" class="pcal-nav" aria-label="上个月" @click="shift(-1)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
@@ -50,12 +62,22 @@
         </div>
       </div>
       <p v-else class="pcal-none">这一天没有安排</p>
+      </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { computed, onMounted, ref } from "vue";
+import SwitchCom from "@/components/SwitchCom.vue";
+import { useExtensionState } from "@/composables/useExtensionState.js";
+
+const { state, ensureLoaded, toggleNewTabTodo } = useExtensionState();
+
+onMounted(() => {
+  ensureLoaded();
+});
 
 const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
 const today = new Date();
@@ -153,6 +175,7 @@ function select(cell) {
 </script>
 
 <style scoped>
+.calendar-app { display: flex; flex-direction: column; gap: 12px; }
 .pcal { display: flex; flex-direction: column; gap: 4px; }
 
 .pcal-head {

@@ -2067,8 +2067,6 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
 .dock-icon.is-purple { background: linear-gradient(170deg, #d3a5ff 0%, #af52de 52%, #8234c0 100%); }
 .hs-icon-squircle.is-red,
 .dock-icon.is-red { background: linear-gradient(170deg, #ff8a86 0%, #ff453a 52%, #cc271f 100%); }
-.hs-icon-squircle.is-pink,
-.dock-icon.is-pink { background: linear-gradient(170deg, #ff9ac4 0%, #ff2d55 52%, #c31340 100%); }
 .hs-icon-squircle.is-gray,
 .dock-icon.is-gray { background: linear-gradient(170deg, #c2c2c9 0%, #8e8e93 52%, #6a6a70 100%); }
 .hs-icon-squircle.is-teal,
@@ -2166,21 +2164,37 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
   padding: 40px 14px 8px;
 }
 .hs-app-head.is-open { padding-top: 38px; }
+.hs-app-nav {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 0 0 11px;
+}
 .hs-back {
   display: inline-flex;
+  height: 30px;
   align-items: center;
-  gap: 3px;
-  margin: 0 0 6px -4px;
-  padding: 2px 6px 2px 2px;
+  gap: 5px;
+  margin: 0;
+  padding: 0 11px 0 6px;
   border: 0;
-  border-radius: 8px;
-  background: transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(60, 60, 67, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.07);
   color: var(--ios-blue);
   font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-apple), opacity 120ms linear;
 }
-.hs-back svg { width: 13px; height: 13px; }
-.hs-back:active { opacity: 0.55; }
+.hs-back svg { width: 14px; height: 14px; flex: none; }
+.hs-back:active { transform: scale(0.95); opacity: 0.7; }
+.hs-back-label { line-height: 1; }
 .hs-app-title {
   font-size: 20px;
   font-weight: 700;
@@ -2265,7 +2279,6 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
 .hs-quick-icon.is-orange { background: linear-gradient(170deg, #ffcd74, #ff9500); }
 .hs-quick-icon.is-purple { background: linear-gradient(170deg, #d3a5ff, #af52de); }
 .hs-quick-icon.is-red { background: linear-gradient(170deg, #ff8a86, #ff453a); }
-.hs-quick-icon.is-pink { background: linear-gradient(170deg, #ff9ac4, #ff2d55); }
 .hs-quick-label { font-size: 10px; font-weight: 600; color: var(--ios-label); }
 
 /* 应用内的排版：适配 274px 宽的半屏 */
@@ -2488,7 +2501,6 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
 .app-icon.is-purple { background: linear-gradient(168deg, #cfa4ff 0%, #af52de 44%, #7a28bd 100%); }
 .app-icon.is-indigo { background: linear-gradient(168deg, #929af8 0%, #5b5bf5 44%, #2b2bc4 100%); }
 .app-icon.is-red { background: linear-gradient(168deg, #ff8a86 0%, #ff453a 44%, #c0241c 100%); }
-.app-icon.is-pink { background: linear-gradient(168deg, #ff9ec6 0%, #ff2d55 44%, #bf0c39 100%); }
 .app-icon.is-gray { background: linear-gradient(168deg, #c6c6cc 0%, #8e8e93 44%, #5c5c63 100%); }
 .app-icon.is-teal { background: linear-gradient(168deg, #74e8f0 0%, #30b0c7 44%, #0a7a8c 100%); }
 
@@ -2553,15 +2565,7 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
 }
 
 /* ---- 详情页头部：图标 + 大标题 ---- */
-.hs-app-head.is-open { padding: 32px 13px 8px; }
-.hs-back {
-  margin: 0 0 10px -3px;
-  padding: 2px 8px 2px 2px;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.hs-back svg { width: 15px; height: 15px; }
+.hs-app-head.is-open { padding: 32px 12px 10px; }
 .hs-app-identity { display: flex; align-items: center; gap: 10px; }
 .hs-app-idcopy { min-width: 0; }
 .hs-app-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
