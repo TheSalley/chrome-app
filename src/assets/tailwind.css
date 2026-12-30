@@ -2696,3 +2696,54 @@ textarea.ios-input { text-align: right; resize: none; min-height: 44px; }
 .hs-app-screen .wp-panel > .action-bar > .btn {
   flex: 0 0 auto;
 }
+
+/* ---- Duo 内屏触控优化 ---- */
+.hs-home { gap: 6px; padding-bottom: 12px; }
+.hs-photo-widget { height: 110px; }
+.hs-widget-row { gap: 8px; }
+.hs-grid { gap: 3px 1px; }
+.hs-home .dock { padding-bottom: 7px; }
+.hs-icon,
+.hs-dock-app,
+.hs-quick {
+  min-height: 56px;
+  touch-action: manipulation;
+}
+.hs-icon { padding: 3px 2px; }
+.hs-icon-squircle { width: 48px; height: 48px; }
+.hs-icon-label,
+.dock-label { font-size: 10px; }
+.hs-app-screen { touch-action: pan-y; }
+.hs-app-head.is-open { padding-top: 34px; }
+.hs-back { min-height: 42px; padding-left: 9px; padding-right: 14px; font-size: 13px; }
+.hs-back svg { width: 17px; height: 17px; }
+.hs-app-screen .ios-row { min-height: 48px; }
+.hs-app-screen .ios-field { min-height: 46px; }
+.hs-app-screen .btn,
+.hs-app-screen .ios-btn-primary { min-height: 46px; }
+.hs-app-screen input,
+.hs-app-screen textarea,
+.hs-app-screen select { min-height: 40px; font-size: 14px; }
+.hs-app-screen .ios-input { font-size: 14px; }
+.hs-app-screen :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid rgba(0, 122, 255, 0.65);
+  outline-offset: 2px;
+}
+.hs-app-screen .hs-app-body { overscroll-behavior: contain; }
+.home-indicator-wrap {
+  left: 75%;
+  right: auto;
+  width: 120px;
+  transform: translateX(-50%);
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.home-indicator-wrap:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.home-indicator-wrap.is-app-open .home-indicator { background: rgba(25, 25, 30, 0.7); box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+  .home-indicator-wrap.is-app-open .home-indicator { background: rgba(255, 255, 255, 0.85); }
+}

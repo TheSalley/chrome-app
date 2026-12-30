@@ -10,7 +10,7 @@
       <span class="side-btn sb-vdn" aria-hidden="true"></span>
       <span class="side-btn sb-pwr" title="点按播放折叠动效" @click="replayUnfold"></span>
 
-      <div class="iphone-screen">
+      <div class="iphone-screen" @touchstart.passive="onTouchStart" @touchend="onTouchEnd">
         <!-- 壁纸铺满整块内屏，右侧应用卡片浮在壁纸之上 -->
         <div
           class="wallpaper"
@@ -39,8 +39,8 @@
                 <span class="hs-photo-art" aria-hidden="true"></span>
                 <span class="hs-photo-shade" aria-hidden="true"></span>
                 <span class="hs-photo-caption">
-                  <strong>昔年今日</strong>
-                  <span>2025年4月1日</span>
+                  <strong>今天</strong>
+                  <span>{{ fullDate }}</span>
                 </span>
                 <span class="hs-photo-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5l8 5.5-8 5.5z"></path></svg>
@@ -48,27 +48,26 @@
               </button>
 
               <div class="hs-widget-row">
-                <!-- 天气 widget -->
-                <button type="button" class="hs-widget hs-weather-widget" @click="openApp('settings')">
+                <!-- 时钟 widget -->
+                <button type="button" class="hs-widget hs-weather-widget" @click="openApp('clock')">
                   <span class="hs-weather-row">
-                    <span class="hs-weather-city">上海市</span>
+                    <span class="hs-weather-city">本地时间</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M17.5 19a4.5 4.5 0 10-.94-8.88 6 6 0 10-11.06 3.13A3.5 3.5 0 006.5 19z"></path>
+                      <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
                     </svg>
                   </span>
-                  <span class="hs-weather-temp">13°</span>
-                  <span class="hs-weather-desc">局部多云</span>
-                  <span class="hs-weather-mm">最高 16° 最低 10°</span>
+                  <span class="hs-weather-temp">{{ clock }}</span>
+                  <span class="hs-weather-desc">时钟</span>
+                  <span class="hs-weather-mm">查看世界时间</span>
                 </button>
 
                 <!-- 日历 widget -->
                 <button type="button" class="hs-widget hs-date-widget" @click="openApp('calendar')">
-                  <span class="hs-date-week">周一</span>
-                  <span class="hs-date-day">30</span>
-                  <span class="hs-date-month">十一月</span>
+                  <span class="hs-date-week">{{ calendarDate.weekday }}</span>
+                  <span class="hs-date-day">{{ calendarDate.day }}</span>
+                  <span class="hs-date-month">{{ calendarDate.month }}月</span>
                   <span class="hs-date-strip" aria-hidden="true">
-                    <span>25</span><span>26</span><span>27</span>
-                    <span>28</span><span>29</span><span class="is-today">30</span>
+                    <span v-for="day in calendarDate.recentDays" :key="day.offset" :class="{ 'is-today': day.offset === 0 }">{{ day.day }}</span>
                   </span>
                 </button>
               </div>
@@ -164,9 +163,9 @@
         </div>
 
         <!-- Home 指示条 -->
-        <div class="home-indicator-wrap" aria-hidden="true">
-          <span class="home-indicator"></span>
-        </div>
+        <button type="button" class="home-indicator-wrap" :class="{ 'is-app-open': app !== 'home' }" aria-label="返回主屏幕" @click="closeApp">
+          <span class="home-indicator" aria-hidden="true"></span>
+        </button>
 
         <!-- 玻璃反光 -->
         <div class="screen-glare" aria-hidden="true"></div>
@@ -229,7 +228,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import HomeApp from "@/apps/HomeApp.vue";
 import { dockApps, getApp, homeApps } from "@/apps/registry.js";
@@ -237,6 +236,16 @@ import { useClock } from "@/composables/useClock.js";
 import { getStorage, setStorage } from "@/utils/index.js";
 
 const { clock, fullDate } = useClock();
+const calendarDate = computed(() => {
+  clock.value;
+  const now = new Date();
+  const recentDays = Array.from({ length: 6 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i - 5);
+    return { offset: i - 5, day: date.getDate() };
+  });
+  const weekday = ["日", "一", "二", "三", "四", "五", "六"][now.getDay()];
+  return { weekday: `周${weekday}`, day: now.getDate(), month: now.getMonth() + 1, recentDays };
+});
 
 /* ---------- 折叠展开动效 ---------- */
 const phase = ref("unfold");
@@ -266,6 +275,33 @@ function openApp(id) {
 
 function closeApp() {
   openApp("home");
+}
+
+let touchStartX = 0;
+let touchStartY = 0;
+function onTouchStart(event) {
+  const touch = event.changedTouches?.[0];
+  if (!touch || app.value === "home") return;
+  const screen = event.currentTarget.getBoundingClientRect();
+  touchStartX = touch.clientX - screen.left;
+  touchStartY = touch.clientY;
+}
+function onTouchEnd(event) {
+  if (app.value === "home" || !touchStartX) return;
+  const touch = event.changedTouches?.[0];
+  if (!touch) return;
+  const dx = touch.clientX - (event.currentTarget.getBoundingClientRect().left + touchStartX);
+  const dy = touch.clientY - touchStartY;
+  const appPaneLeadingEdge = event.currentTarget.clientWidth / 2;
+  if (touchStartX >= appPaneLeadingEdge && touchStartX <= appPaneLeadingEdge + 38 && dx > 68 && Math.abs(dy) < 54) {
+    closeApp();
+  }
+  touchStartX = 0;
+}
+function onWindowKeydown(event) {
+  if (event.key !== "Escape") return;
+  if (wallpaperPickerOpen.value) closeWallpaperPicker();
+  else if (app.value !== "home") closeApp();
 }
 
 function onScroll() {
@@ -371,6 +407,8 @@ async function loadWallpaper() {
 }
 
 onMounted(() => {
+  window.addEventListener("keydown", onWindowKeydown);
   loadWallpaper();
 });
+onUnmounted(() => window.removeEventListener("keydown", onWindowKeydown));
 </script>

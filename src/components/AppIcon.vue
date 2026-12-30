@@ -38,8 +38,8 @@
       :class="{ 'is-compact': size < 42 }"
       :style="{ fontSize: Math.round(size * (size < 42 ? 0.62 : 0.5)) + 'px' }"
     >
-      <span class="icon-week">周一</span>
-      <span class="cal-day">30</span>
+      <span class="icon-week">{{ calendarDate.weekday }}</span>
+      <span class="cal-day">{{ calendarDate.day }}</span>
     </span>
 
     <!-- 时钟：黑底表盘 + 指针 -->
@@ -58,10 +58,36 @@
 </template>
 
 <script setup>
+import { onMounted, onUnmounted, ref } from "vue";
 import ShopifyLogo from "@/components/ShopifyLogo.vue";
 import WordPressLogo from "@/components/WordPressLogo.vue";
 
-defineProps({
+const calendarDate = ref(readCalendarDate());
+let calendarTimer = null;
+function readCalendarDate() {
+  const now = new Date();
+  return {
+    day: now.getDate(),
+    weekday: `周${["日", "一", "二", "三", "四", "五", "六"][now.getDay()]}`,
+  };
+}
+onMounted(() => {
+  if (props.id !== "calendar") return;
+  const now = new Date();
+  const delay = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+  calendarTimer = window.setTimeout(() => {
+    calendarDate.value = readCalendarDate();
+    calendarTimer = window.setInterval(() => { calendarDate.value = readCalendarDate(); }, 60000);
+  }, delay);
+});
+onUnmounted(() => {
+  if (calendarTimer) {
+    clearTimeout(calendarTimer);
+    clearInterval(calendarTimer);
+  }
+});
+
+const props = defineProps({
   id: { type: String, required: true },
   color: { type: String, default: "is-blue" },
   size: { type: Number, default: 45 },

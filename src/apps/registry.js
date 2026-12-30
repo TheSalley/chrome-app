@@ -5,9 +5,11 @@ import CaptchaApp from "./CaptchaApp.vue";
 import CalendarApp from "./CalendarApp.vue";
 import SettingsApp from "./SettingsApp.vue";
 import ClockApp from "./ClockApp.vue";
+import AuditApp from "./AuditApp.vue";
 
 // 应用注册表：桌面、Dock、快捷操作与详情页路由都从这里取，避免 Home.vue 重复维护。
 export const apps = [
+  { id: "audit", label: "网站验收", title: "网站验收", subtitle: "SEO · 图片 · 链接 · 表单", color: "is-teal", path: "M4 5h16v14H4zM8 9h8M8 13h5", onHome: true, inDock: true, quickLabel: "网站验收", component: AuditApp },
   {
     id: "wordpress",
     label: "WordPress",

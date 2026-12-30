@@ -8,7 +8,9 @@ Chrome 扩展，提供 WordPress 页面检查、Shopify 店铺识别、图片尺
 - `npm run build`：构建到 `dist`，检查 content script 是否自包含，并校验默认填充值与设置页保持一致。
 - `npm run preview`：预览构建结果。
 
-> content script 不能引用 Vite 拆分的共享 chunk，否则 Chrome 无法加载；默认填充值需同时维护在 `src/scripts/content.js` 和 `src/utils/formData.js`，构建时会校验二者一致。
+网页端功能按表单、图片、WordPress、Shopify 和验证码拆分在 `src/scripts/content-*.js`，由 `content.js` 统一处理扩展消息。构建时这些模块会合并为自包含的 content script，供 Chrome 加载。
+
+默认填充值需同时维护在 `src/scripts/content-form.js` 和 `src/utils/formData.js`，构建时会校验二者一致。
 
 ## 加载扩展
 

@@ -10,10 +10,10 @@ if (/^\s*import\s/m.test(source)) {
   process.exit(1);
 }
 
-const contentSource = readFileSync("src/scripts/content.js", "utf8");
+const contentSource = readFileSync("src/scripts/content-form.js", "utf8");
 const defaultMatch = contentSource.match(/const DEFAULT_FORM_DATA = (\{[\s\S]*?\});/);
 if (!defaultMatch) {
-  console.error("未在 src/scripts/content.js 中找到 DEFAULT_FORM_DATA。");
+  console.error("未在 src/scripts/content-form.js 中找到 DEFAULT_FORM_DATA。");
   process.exit(1);
 }
 
@@ -21,7 +21,7 @@ let inlineDefaults;
 try {
   inlineDefaults = Function(`"use strict"; return (${defaultMatch[1]});`)();
 } catch (error) {
-  console.error("无法解析 src/scripts/content.js 中的 DEFAULT_FORM_DATA。", error);
+  console.error("无法解析 src/scripts/content-form.js 中的 DEFAULT_FORM_DATA。", error);
   process.exit(1);
 }
 
@@ -33,7 +33,7 @@ const mismatched = [...keys].filter((key) => inlineDefaults[key] !== DEFAULT_FOR
 if (mismatched.length) {
   console.error(
     `content script 与设置页的默认填充值不一致：${mismatched.join(", ")}。` +
-      "请同步 src/scripts/content.js 和 src/utils/formData.js。"
+      "请同步 src/scripts/content-form.js 和 src/utils/formData.js。"
   );
   process.exit(1);
 }
